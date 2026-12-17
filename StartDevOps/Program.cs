@@ -17,6 +17,7 @@ builder.Services.AddDbContextFactory<AppDbContext>(options =>
 builder.Services.AddScoped<VmService>();
 builder.Services.AddScoped<TerminalService>();
 builder.Services.AddSingleton<TaskService>();
+builder.Services.AddSingleton<CourseService>();
 
 // Configuration
 builder.Services.Configure<VmSettings>(builder.Configuration.GetSection("VmSettings"));
@@ -52,6 +53,30 @@ using (var scope = app.Services.CreateScope())
     try
     {
         db.Database.ExecuteSqlRaw(@"ALTER TABLE ""Tasks"" ADD COLUMN ""LabOrder"" INTEGER NOT NULL DEFAULT 0;");
+    }
+    catch { }
+
+    // Миграция для баз, созданных до появления теоретических уроков и курсов
+    try
+    {
+        db.Database.ExecuteSqlRaw(@"CREATE TABLE IF NOT EXISTS ""Lessons"" (
+            ""Id"" INTEGER NOT NULL CONSTRAINT ""PK_Lessons"" PRIMARY KEY AUTOINCREMENT,
+            ""Title"" TEXT NOT NULL,
+            ""Content"" TEXT NOT NULL,
+            ""CreatedAt"" TEXT NOT NULL
+        );");
+    }
+    catch { }
+
+    try
+    {
+        db.Database.ExecuteSqlRaw(@"CREATE TABLE IF NOT EXISTS ""Courses"" (
+            ""Id"" INTEGER NOT NULL CONSTRAINT ""PK_Courses"" PRIMARY KEY AUTOINCREMENT,
+            ""Title"" TEXT NOT NULL,
+            ""LessonIdsJson"" TEXT NOT NULL,
+            ""LabIdsJson"" TEXT NOT NULL,
+            ""CreatedAt"" TEXT NOT NULL
+        );");
     }
     catch { }
 

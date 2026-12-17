@@ -12,6 +12,8 @@ public class AppDbContext : DbContext
     public DbSet<TerminalCommand> TerminalCommands { get; set; }
     public DbSet<PracticeTask> Tasks { get; set; }
     public DbSet<Laboratory> Laboratories { get; set; }
+    public DbSet<Lesson> Lessons { get; set; }
+    public DbSet<Course> Courses { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -40,6 +42,18 @@ public class AppDbContext : DbContext
         });
 
         modelBuilder.Entity<Laboratory>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Title).HasMaxLength(200);
+        });
+
+        modelBuilder.Entity<Lesson>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Title).HasMaxLength(200);
+        });
+
+        modelBuilder.Entity<Course>(entity =>
         {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.Title).HasMaxLength(200);

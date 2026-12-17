@@ -1439,3 +1439,88 @@ a.lab-badge,
 .lab-task-title {
     flex: 1;
 }
+
+/* ---------- Курсы и теоретические уроки ---------- */
+
+.feature-card.course-card {
+    display: block;
+    text-decoration: none;
+}
+
+.course-meta {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    color: #9aa0c0 !important;
+    font-size: 0.85rem !important;
+}
+
+.course-meta i {
+    color: #55e6c1;
+    margin-right: 0.25rem;
+}
+
+.course-open {
+    margin-top: 0.75rem !important;
+    color: var(--accent-primary, #6c5ce7) !important;
+    font-weight: 600;
+    font-size: 0.9rem !important;
+}
+
+.course-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.course-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+
+.course-item-num {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(108, 92, 231, 0.18);
+    color: #b3a6ff;
+    font-weight: 700;
+}
+
+.course-item-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.course-item-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.4rem;
+}
+
+.course-item-title {
+    font-weight: 600;
+    color: #fff;
+}
+
+.course-item-open {
+    flex-shrink: 0;
+    align-self: center;
+    text-decoration: none;
+}
+
+.lesson-content {
+    white-space: pre-wrap;
+}
