@@ -40,7 +40,7 @@
         <div class="course-items">
             @foreach (var item in _items)
             {
-                <div class="course-item">
+                <div class="course-item @(item.IsLab ? "" : "lesson-item")">
                     <span class="course-item-num">@item.Number</span>
                     <div class="course-item-body">
                         <div class="course-item-head">
@@ -52,10 +52,21 @@
                             {
                                 <span class="badge"><i class="fas fa-book-open"></i> Теория</span>
                             }
-                            <span class="course-item-title">@item.Title</span>
+                            @if (!item.IsLab)
+                            {
+                                <button type="button" class="course-item-title lesson-toggle"
+                                        @onclick="() => ToggleLesson(item.Id)">
+                                    @item.Title
+                                    <i class="fas @(IsOpen(item.Id) ? "fa-chevron-up" : "fa-chevron-down")"></i>
+                                </button>
+                            }
+                            else
+                            {
+                                <span class="course-item-title">@item.Title</span>
+                            }
                         </div>
 
-                        @if (!item.IsLab)
+                        @if (!item.IsLab && IsOpen(item.Id))
                         {
                             <div class="task-description lesson-content">@item.Content</div>
                         }
@@ -65,6 +76,13 @@
                         <a class="btn btn-primary btn-sm course-item-open" href="/labs/@item.LabId">
                             <i class="fas fa-play"></i> Открыть
                         </a>
+                    }
+                    else if (!IsOpen(item.Id))
+                    {
+                        <button type="button" class="btn btn-primary btn-sm course-item-open"
+                                @onclick="() => ToggleLesson(item.Id)">
+                            <i class="fas fa-book-open"></i> Читать
+                        </button>
                     }
                 </div>
             }
@@ -79,6 +97,7 @@
     {
         public int Number { get; set; }
         public bool IsLab { get; set; }
+        public int Id { get; set; }
         public string Title { get; set; } = "";
         public string Content { get; set; } = "";
         public int LabId { get; set; }
@@ -88,6 +107,7 @@
     private List<Lesson> _lessons = new();
     private List<Laboratory> _labs = new();
     private List<CourseItem> _items = new();
+    private HashSet<int> _openLessons = new();
     private bool _loading = true;
 
     protected override async Task OnInitializedAsync()
@@ -103,6 +123,16 @@
         }
     }
 
+    private bool IsOpen(int id) => _openLessons.Contains(id);
+
+    private void ToggleLesson(int id)
+    {
+        if (!_openLessons.Remove(id))
+        {
+            _openLessons.Add(id);
+        }
+    }
+
     private async Task Load()
     {
         _loading = true;
@@ -110,6 +140,7 @@
         _lessons = new();
         _labs = new();
         _items = new();
+        _openLessons = new();
 
         if (_course != null)
         {
@@ -131,6 +162,7 @@
                 {
                     Number = ++number,
                     IsLab = false,
+                    Id = lesson.Id,
                     Title = lesson.Title,
                     Content = lesson.Content
                 });
@@ -141,6 +173,7 @@
                 {
                     Number = ++number,
                     IsLab = true,
+                    Id = lab.Id,
                     Title = lab.Title,
                     LabId = lab.Id
                 });
